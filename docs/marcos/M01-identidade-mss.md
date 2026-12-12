@@ -7,14 +7,14 @@ depende_de: [M0, MSSIdentity:M3-01]
 relacionados: [MSSIdentity:M4, MSSIdentity:M4-04, MSSIdentity:M4-05, TchowStrick:M8, TchowStrick:ADR-0020]
 evidencia: verificado
 branch: feature/preset-oficial-e-multicontas
-integracao: branch
+integracao: "integrado na main: PR #2 (e0514f6), PR #3 (1d09e3b) e PR #5 (eb10d5c); constatado no histórico Git em 12/12/2026"
 validacao: pendente
-atualizado_em: 2026-10-06
+atualizado_em: 2026-12-12
 ---
 
 # M1 — Identidade MSS no desktop
 
-Lado cliente do [M4 do MSSIdentity](../../../mss-identity-server/docs/marcos/M04-integracao-tchowstrick.md) (item **M4-04**). Especificação, critério de pronto e **status do item ficam naquele marco** (fonte única); aqui ficam o registro de desenvolvimento e as verificações deste repositório. O lado servidor (M4-01 a M4-03) está no [M8 do TchowStrick](../../../mss-tchowstrick-server/docs/marcos/M08-identidade-mss.md).
+Lado cliente do [M4 do MSSIdentity](../../../mss-identity-server/docs/marcos/M04-integracao-tchowstrick.md) (item **M4-04**). Especificação, critério de pronto e **status da M4-04 ficam naquele marco** (fonte única); aqui ficam as entregas deste repositório, o registro de desenvolvimento e as verificações. O lado servidor (M4-01 a M4-03) está no [M8 do TchowStrick](../../../mss-tchowstrick-server/docs/marcos/M08-identidade-mss.md).
 
 ## Resultado para o usuário
 
@@ -43,6 +43,17 @@ Informado pelo orquestrador em 05/10/2026: a produção (`tchowstrick.minashonso
 |---|---|
 | `identity-client-java` (MSSIdentity M3-01) | consumido como `br.com.mss.identity:identity-client-java:1.0-SNAPSHOT` do Maven local ([compatibilidade](../compatibilidade.md)); publicação definitiva é a D2 do MSSIdentity |
 | Serviço de identidade local (MSSIdentity M2) e `tchow-server` com verificação remota/híbrida (TchowStrick M8, MSSIdentity M4-01..03) | em desenvolvimento em outras branches; integração ponta a ponta ainda não verificada por este repositório |
+
+## Itens
+
+Entregas deste repositório para a M4-04 do MSSIdentity, identificadas em 12/12/2026 a partir das seções abaixo. As correções de mensagens e estado da conta (PR #5) têm status próprio no [registro de bugs](../bugs/README.md) (BUG-002 e BUG-003).
+
+| ID | Título | Status | Depende de | Esforço |
+|---|---|---|---|---|
+| M1-01 | Conta MSS por servidor: configuração, porta de identidade, sessão local, credenciais de jogo e UI (PR #2, `e0514f6`) | integrado | M0, MSSIdentity:M3-01 | M |
+| M1-02 | Preset oficial com identidade, várias contas por perfis locais e Gerenciar contas (PR #3, `1d09e3b`) | integrado | M1-01 | M |
+
+Validação manual dos dois itens: pendente (seção Validação).
 
 ## Desenvolvimento (05/10/2026)
 
