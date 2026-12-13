@@ -20,6 +20,18 @@ Registro da dependência deste cliente em relação ao [TchowStrick](../../mss-t
 | `main` @ `8b77e84` (fronteira `IdentityVerifier`, PR #62) mesclada na branch `feature/client-desktop-legado` | 04/10/2026 | `./mvnw clean verify` aqui: 112 testes, 0 falhas; o PR #62 não alterou o `client-desktop` nem APIs usadas por ele |
 | `main` @ `a32e9aa` (PR #63, módulo removido) | 04/10/2026 | `./mvnw clean verify` aqui: 112 testes, 0 falhas |
 
+## Última versão compatível do TchowStrick
+
+O cliente está congelado (ver [AGENTS.md](../AGENTS.md)): não acompanha mudanças de API do TchowStrick. Para buildar, instale no Maven local o TchowStrick desta versão.
+
+| Campo | Valor |
+|---|---|
+| Versão | tag `v1.3.4` do `mss-tchowstrick-server` (`162d726`, 30/10/2026); artefatos `br.com.mss.tchow:*:1.1.0-SNAPSHOT` |
+| Instalação | no checkout do TchowStrick em `v1.3.4`: `./mvnw -o install -DskipTests -Dspotless.check.skip=true` |
+| Primeira incompatível | `v1.3.5` (`4439fd3`, 31/10/2026, [TchowStrick:ADR-0024](../../mss-tchowstrick-server/docs/adr/0024-so-conta-mss-no-oficial-e-perfil-da-identidade.md)): remove o `AuthService` e o contrato `tchowstrick.auth.v1`; `net.grpc.GrpcAccountClient` deixa de compilar (`package br.com.mss.tchow.auth.proto does not exist`). A `v1.4.0` falha do mesmo jeito |
+| Verificação | 13/12/2026, cliente `main` @ `c4ba6e8` contra o TchowStrick `v1.3.4` instalado: `./mvnw -o clean verify -Dspotless.check.skip=true` com `BUILD SUCCESS`, 235 testes, 0 falhas, 0 ignorados. Contra `v1.3.5` e `v1.4.0`, falha de compilação. JDK 27 local (`release 21`); spotless não executado (formatador ausente no modo offline; código sem alteração). Verificado por execução |
+| Rede com o oficial | não verificada. O `game.proto` só recebeu acréscimos compatíveis de `v1.3.4` a `v1.4.0` (constatado no código), mas o oficial atual exige a identidade MSS em modo `remote` |
+
 ## Artefatos consumidos
 
 | Artefato | Uso no cliente |
